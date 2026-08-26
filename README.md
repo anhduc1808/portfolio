@@ -1,7 +1,7 @@
 # Portfolio cá nhân
 
 
-- Xem trang portfolio: [Mở trang portfolio]([index.html](https://anhduc1808.github.io/portfolio/))
+- Xem trang portfolio: [Mở trang portfolio]((https://anhduc1808.github.io/portfolio/))
 
 Nội dung dự án:
 
