@@ -326,25 +326,25 @@ button { cursor: pointer; border: none; outline: none; background: none; font-fa
   width: 220px;
   padding: 6px 10px;
   border-radius: 6px;
-  border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
   color: var(--text-primary);
 }
-.site-search::placeholder { color: rgba(226,232,240,0.6); }
 #lang-select {
   padding: 6px 8px;
   border-radius: 6px;
-  background: rgba(255,255,255,0.03);
+  background: var(--bg-card);
   color: var(--text-primary);
-  border: 1px solid rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
 }
 .btn-theme {
   padding: 6px 8px;
   border-radius: 8px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   color: var(--text-primary);
 }
+.site-search::placeholder { color: var(--text-secondary); }
 /* login button removed */
 
 @media (max-width: 900px) {
