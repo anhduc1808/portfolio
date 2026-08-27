@@ -303,21 +303,32 @@ document.querySelectorAll('.project-card').forEach(card => {
   });
 });
 
-// ---- THEME TOGGLE ----
-const themeToggle = document.getElementById('theme-toggle');
+// ---- THEME & LANGUAGE INITIALIZATION ----
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem('theme', theme);
-  if (typeof themeToggle !== 'undefined' && themeToggle) {
-    themeToggle.textContent = (theme === 'dark') ? '☀️' : '🌙';
+  const themeToggleEl = document.getElementById('theme-toggle');
+  if (themeToggleEl) themeToggleEl.textContent = (theme === 'dark') ? '☀️' : '🌙';
+}
+
+function initThemeAndLanguage() {
+  const themeToggle = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  applyTheme(savedTheme);
+  if (themeToggle) themeToggle.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+  // ---- LANGUAGE SWITCH (basic) ----
+  const langSelectEl = document.getElementById('lang-select');
+  const savedLang = localStorage.getItem('lang') || 'vi';
+  if (langSelectEl) {
+    langSelectEl.value = savedLang;
+    try { applyLang(savedLang); } catch (err) { console.warn('applyLang error', err); }
+    langSelectEl.addEventListener('change', e => { applyLang(e.target.value); });
   }
 }
-const savedTheme = localStorage.getItem('theme') || 'light';
-applyTheme(savedTheme);
-if (themeToggle) themeToggle.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 
-// ---- LANGUAGE SWITCH (basic) ----
-const langSelect = document.getElementById('lang-select');
+document.addEventListener('DOMContentLoaded', () => {
+  try { initThemeAndLanguage(); } catch (err) { console.warn('initThemeAndLanguage error', err); }
+});
 const translations = {
   vi: {
     projects: 'Xem Dự Án',
