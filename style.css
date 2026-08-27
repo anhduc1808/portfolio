@@ -324,11 +324,14 @@ button { cursor: pointer; border: none; outline: none; background: none; font-fa
 }
 .site-search {
   width: 220px;
-  padding: 6px 10px;
-  border-radius: 6px;
+  min-width: 160px;
+  padding: 8px 12px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text-primary);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 #lang-select {
   padding: 6px 8px;
@@ -344,7 +347,13 @@ button { cursor: pointer; border: none; outline: none; background: none; font-fa
   border: 1px solid var(--border);
   color: var(--text-primary);
 }
-.site-search::placeholder { color: var(--text-secondary); }
+.site-search::placeholder { color: var(--text-secondary); opacity: 0.9; }
+.site-search:focus {
+  outline: none;
+  border-color: var(--border-accent);
+  box-shadow: 0 6px 24px var(--shadow-glow);
+  background: var(--bg-card);
+}
 /* login button removed */
 
 @media (max-width: 900px) {
