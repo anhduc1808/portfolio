@@ -242,18 +242,34 @@ document.querySelectorAll('.skill-category').forEach(el => skillObserver.observe
 const form = document.getElementById('contact-form');
 const formSuccess = document.getElementById('form-success');
 
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
   const btn = document.getElementById('form-submit');
-  btn.textContent = 'Đang gửi...';
+  btn.textContent = tKey('sending');
   btn.disabled = true;
-  setTimeout(() => {
-    formSuccess.style.display = 'block';
-    form.reset();
-    btn.innerHTML = `Gửi Tin Nhắn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+  const url = form.action;
+  const formData = new FormData(form);
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: formData
+    });
+    if (res.ok) {
+      formSuccess.style.display = 'block';
+      form.reset();
+      btn.innerHTML = `${tKey('form_submit')} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+      setTimeout(() => { formSuccess.style.display = 'none'; }, 5000);
+    } else {
+      const data = await res.json().catch(() => ({}));
+      alert(data.error || tKey('send_error'));
+    }
+  } catch (err) {
+    alert(tKey('send_network'));
+  } finally {
     btn.disabled = false;
-    setTimeout(() => { formSuccess.style.display = 'none'; }, 5000);
-  }, 1200);
+    btn.textContent = tKey('form_submit');
+  }
 });
 
 // ---- SMOOTH PARALLAX HERO ----
@@ -286,3 +302,289 @@ document.querySelectorAll('.project-card').forEach(card => {
     card.style.transition = 'border-color 0.3s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s';
   });
 });
+
+// ---- THEME TOGGLE ----
+const themeToggle = document.getElementById('theme-toggle');
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  if (typeof themeToggle !== 'undefined' && themeToggle) {
+    themeToggle.textContent = (theme === 'dark') ? '☀️' : '🌙';
+  }
+}
+const savedTheme = localStorage.getItem('theme') || 'light';
+applyTheme(savedTheme);
+if (themeToggle) themeToggle.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+// ---- LANGUAGE SWITCH (basic) ----
+const langSelect = document.getElementById('lang-select');
+const translations = {
+  vi: {
+    projects: 'Xem Dự Án',
+    contact: 'Liên Hệ',
+    downloadCV: 'Tải CV',
+    formSuccess: '✅ Cảm ơn bạn! Tôi sẽ phản hồi sớm nhất có thể.',
+    nav_about: 'Giới Thiệu',
+    nav_skills: 'Kỹ Năng',
+    nav_projects: 'Dự Án',
+    nav_education: 'Học Vấn',
+    nav_contact: 'Liên Hệ',
+      footer_built_by: 'Thiết kế & xây dựng bởi <span class="gradient-text">Nguyễn Sỹ Anh Đức</span>',
+      footer_copy: '© 2026 · Bản quyền được bảo lưu',
+  },
+  en: {
+    projects: 'View Projects',
+    contact: 'Contact',
+    downloadCV: 'Download CV',
+    formSuccess: '✅ Thanks — I will get back to you soon.',
+    nav_about: 'About',
+    nav_skills: 'Skills',
+    nav_projects: 'Projects',
+    nav_education: 'Education',
+    nav_contact: 'Contact',
+      footer_built_by: 'Designed & built by <span class="gradient-text">Nguyễn Sỹ Anh Đức</span>',
+      footer_copy: '© 2026 · All rights reserved',
+  }
+};
+// Helper to get translation for current language
+function tKey(key) {
+  const lang = localStorage.getItem('lang') || 'vi';
+  return (translations[lang] && translations[lang][key] !== undefined) ? translations[lang][key] : (translations.vi[key] || key);
+}
+// Additional UI strings
+translations.vi.sending = 'Đang gửi...';
+translations.en.sending = 'Sending...';
+translations.vi.send_error = 'Không thể gửi tin nhắn. Vui lòng thử lại.';
+translations.en.send_error = 'Unable to send message. Please try again.';
+translations.vi.send_network = 'Lỗi kết nối. Vui lòng thử lại sau.';
+translations.en.send_network = 'Network error. Please try again later.';
+// login demo removed
+translations.vi.download_pdf = 'Tải PDF';
+translations.en.download_pdf = 'Download PDF';
+// Additional keys for data-i18n
+translations.vi.hero_badge = 'Sẵn sàng cơ hội mới';
+translations.en.hero_badge = 'Open to new opportunities';
+translations.vi.greeting = 'Xin chào, tôi là';
+translations.en.greeting = 'Hello, I am';
+translations.vi.role_static = 'Full-Stack';
+translations.en.role_static = 'Full-Stack';
+translations.vi.hero_desc = 'Sinh viên CNTT năm cuối tại HUST – đam mê xây dựng ứng dụng web hiện đại, hệ thống backend ổn định và trải nghiệm người dùng tốt nhất.';
+translations.en.hero_desc = 'Final-year IT student at HUST — passionate about building modern web apps, robust backends, and great user experiences.';
+translations.vi.section_about_title = 'Giới Thiệu';
+translations.en.section_about_title = 'About';
+translations.vi.contact_desc = 'Tôi hiện đang tìm kiếm cơ hội mới sau tốt nghiệp. Nếu bạn có cơ hội phù hợp hoặc muốn hợp tác, hãy liên hệ với tôi!';
+translations.en.contact_desc = 'I am currently seeking new opportunities after graduation. If you have a suitable opportunity or want to collaborate, please contact me!';
+translations.vi.contact_label_email = 'Email';
+translations.en.contact_label_email = 'Email';
+translations.vi.contact_label_github = 'GitHub';
+translations.en.contact_label_github = 'GitHub';
+translations.vi.contact_label_phone = 'Điện thoại';
+translations.en.contact_label_phone = 'Phone';
+translations.vi.contact_label_location = 'Địa chỉ';
+translations.en.contact_label_location = 'Location';
+translations.vi.form_label_name = 'Họ tên';
+translations.en.form_label_name = 'Name';
+translations.vi.form_ph_name = 'Nguyễn Văn A';
+translations.en.form_ph_name = 'John Doe';
+translations.vi.form_label_email = 'Email';
+translations.en.form_label_email = 'Email';
+translations.vi.form_ph_email = 'example@gmail.com';
+translations.en.form_ph_email = 'example@gmail.com';
+translations.vi.form_label_subject = 'Chủ đề';
+translations.en.form_label_subject = 'Subject';
+translations.vi.form_ph_subject = 'Cơ hội việc làm / Hợp tác';
+translations.en.form_ph_subject = 'Job opportunity / Collaboration';
+translations.vi.form_label_message = 'Tin nhắn';
+translations.en.form_label_message = 'Message';
+translations.vi.form_ph_message = 'Xin chào Đức, tôi muốn...';
+translations.en.form_ph_message = 'Hi Anh Duc, I would like to...';
+translations.vi.form_submit = 'Gửi Tin Nhắn';
+translations.en.form_submit = 'Send Message';
+translations.vi.form_success = '✅ Cảm ơn bạn! Tôi sẽ phản hồi sớm nhất có thể.';
+translations.en.form_success = '✅ Thanks — I will get back to you soon.';
+// About paragraphs (allow HTML)
+translations.vi.about_p1 = 'Tôi là <strong class="highlight">Nguyễn Sỹ Anh Đức</strong>, sinh viên CNTT năm cuối tại <strong class="highlight">Đại học Bách khoa Hà Nội (HUST)</strong> – chương trình Việt–Nhật.';
+translations.en.about_p1 = 'I am <strong class="highlight">Nguyễn Sỹ Anh Đức</strong>, a final-year IT student at <strong class="highlight">Hanoi University of Science and Technology (HUST)</strong> — Vietnam–Japan program.';
+translations.vi.about_p2 = 'Với kinh nghiệm thực tế trong <strong class="highlight">phát triển web đa nền tảng</strong>, thiết kế hệ thống cơ sở dữ liệu và triển khai containerization bằng Docker. Tôi có khả năng xây dựng sản phẩm từ concept đến deployment hoàn chỉnh.';
+translations.en.about_p2 = 'With hands-on experience in <strong class="highlight">multi-platform web development</strong>, database design and containerized deployment using Docker, I can build products from concept to full deployment.';
+translations.vi.about_p3 = 'Đam mê tạo ra phần mềm <strong class="highlight">tối ưu trải nghiệm người dùng</strong> và hệ thống backend ổn định, có khả năng mở rộng cao.';
+translations.en.about_p3 = 'Passionate about creating software that <strong class="highlight">optimizes user experience</strong> and reliable, scalable backend systems.';
+translations.vi.stat_projects = 'Dự Án Lớn';
+translations.en.stat_projects = 'Major Projects';
+translations.vi.stat_japanese = 'Tiếng Nhật';
+translations.en.stat_japanese = 'Japanese';
+translations.vi.stat_years = 'Năm Học';
+translations.en.stat_years = 'Years Studied';
+translations.vi.location_text = 'Hà Nội, Việt Nam';
+translations.en.location_text = 'Hanoi, Vietnam';
+translations.vi.lang_english = 'Tiếng Anh';
+translations.en.lang_english = 'English';
+translations.vi.lang_english_level = 'Giao tiếp & tài liệu kỹ thuật';
+translations.en.lang_english_level = 'Conversational & technical docs';
+translations.vi.lang_japanese = 'Tiếng Nhật';
+translations.en.lang_japanese = 'Japanese';
+translations.vi.lang_japanese_level = 'JLPT N3';
+translations.en.lang_japanese_level = 'JLPT N3';
+translations.vi.edu_institution = 'Đại học Bách khoa Hà Nội';
+translations.en.edu_institution = 'Hanoi University of Science and Technology (HUST)';
+// Section labels and titles
+translations.vi.label_projects = '03. Công Việc';
+translations.en.label_projects = '03. Projects';
+translations.vi.section_projects_title = 'Dự Án Nổi Bật';
+translations.en.section_projects_title = 'Featured Projects';
+translations.vi.badge_graduation = 'Đồ Án Tốt Nghiệp';
+translations.en.badge_graduation = 'Graduation Project';
+translations.vi.badge_internship = 'Thực Tập';
+translations.en.badge_internship = 'Internship';
+translations.vi.label_education = '04. Hành Trình';
+translations.en.label_education = '04. Journey';
+translations.vi.section_education_title = 'Học Vấn';
+translations.en.section_education_title = 'Education';
+translations.vi.label_contact = '05. Liên Hệ';
+translations.en.label_contact = '05. Contact';
+translations.vi.section_contact_title = 'Kết Nối Cùng Tôi';
+translations.en.section_contact_title = 'Connect With Me';
+// Project descriptions (Family TodoApp)
+translations.vi.project_family_desc = 'Hệ thống quản lý công việc gia đình đa nền tảng — phân công, theo dõi và nhắc nhở công việc hiệu quả cho tất cả thành viên.';
+translations.en.project_family_desc = 'A cross-platform family task management system — assigns, tracks, and reminds tasks effectively for all family members.';
+translations.vi.project_family_point1 = 'Thiết kế kiến trúc CSDL & API phân công công việc';
+translations.en.project_family_point1 = 'Design database architecture & APIs for task assignment';
+translations.vi.project_family_point2 = 'Giao diện tối ưu cho cả mobile & desktop';
+translations.en.project_family_point2 = 'Optimized UI for both mobile & desktop';
+translations.vi.project_family_point3 = 'Đóng gói & triển khai với Docker';
+translations.en.project_family_point3 = 'Packaged & deployed with Docker';
+
+// Project descriptions (School Connect)
+translations.vi.project_school_desc = 'Nền tảng kết nối nhà trường, giáo viên và phụ huynh — quản lý thông tin và tương tác hiệu quả.';
+translations.en.project_school_desc = 'A platform connecting schools, teachers, and parents — managing information and interactions effectively.';
+translations.vi.project_school_point1 = 'Module quản lý người dùng đa vai trò';
+translations.en.project_school_point1 = 'Multi-role user management module';
+translations.vi.project_school_point2 = 'Tối ưu truy vấn và hiệu năng web';
+translations.en.project_school_point2 = 'Query optimization and web performance tuning';
+
+// Project descriptions (Smart Parking)
+translations.vi.project_parking_desc = 'Hệ thống quản lý bãi đỗ xe thông minh — kiểm soát xe ra vào và theo dõi trạng thái theo thời gian thực.';
+translations.en.project_parking_desc = 'Smart parking lot management system — controls vehicle entry/exit and monitors status in real-time.';
+translations.vi.project_parking_point1 = 'Tích hợp luồng xử lý dữ liệu cảm biến';
+translations.en.project_parking_point1 = 'Integrates sensor data processing pipelines';
+translations.vi.project_parking_point2 = 'Quản lý trạng thái vị trí đỗ xe real-time';
+translations.en.project_parking_point2 = 'Manages real-time parking slot status';
+translations.vi.search_placeholder = 'Tìm kiếm...';
+translations.en.search_placeholder = 'Search...';
+translations.vi.scroll_down = 'Cuộn xuống';
+translations.en.scroll_down = 'Scroll down';
+translations.vi.about_contact_now = 'Liên Hệ Ngay';
+translations.en.about_contact_now = 'Contact Now';
+function applyLang(lang) {
+  const t = translations[lang] || translations.vi;
+  // Translate elements that use data-i18n keys
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (!key) return;
+    const val = t[key];
+    if (val !== undefined) {
+      if (el.hasAttribute('data-i18n-html')) {
+        el.innerHTML = val;
+      } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = val;
+      } else {
+        el.textContent = val;
+      }
+    }
+  });
+  // Translate placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    const val = t[key];
+    if (val !== undefined) el.placeholder = val;
+  });
+  // Nav links
+  const navMap = {
+    about: t.nav_about || 'Giới Thiệu',
+    skills: t.nav_skills || 'Kỹ Năng',
+    projects: t.nav_projects || 'Dự Án',
+    education: t.nav_education || 'Học Vấn',
+    contact: t.nav_contact || 'Liên Hệ'
+  };
+  document.querySelectorAll('.nav-link').forEach(link => {
+    const href = link.getAttribute('href') || '';
+    if (href.includes('#about')) link.textContent = navMap.about;
+    if (href.includes('#skills')) link.textContent = navMap.skills;
+    if (href.includes('#projects')) link.textContent = navMap.projects;
+    if (href.includes('#education')) link.textContent = navMap.education;
+    if (href.includes('#contact')) link.textContent = navMap.contact;
+  });
+
+  // Hero buttons (preserve SVG icons)
+  const projectsBtn = document.getElementById('hero-cta-projects');
+  const contactBtn = document.getElementById('hero-cta-contact');
+  const downloadBtn = document.getElementById('download-cv');
+  if (projectsBtn) {
+    const svg = projectsBtn.querySelector('svg');
+    projectsBtn.textContent = t.projects + ' ';
+    if (svg) projectsBtn.appendChild(svg);
+  }
+  if (contactBtn) contactBtn.textContent = t.contact;
+  if (downloadBtn) downloadBtn.textContent = t.downloadCV;
+
+
+  // Form success message
+  const fs = document.getElementById('form-success');
+  if (fs) fs.textContent = t.formSuccess;
+
+  localStorage.setItem('lang', lang);
+}
+const savedLang = localStorage.getItem('lang') || 'vi';
+if (langSelect) { langSelect.value = savedLang; applyLang(savedLang); langSelect.addEventListener('change', e => applyLang(e.target.value)); }
+
+// Login UI removed
+
+// ---- SITE SEARCH (simple) ----
+const searchInput = document.getElementById('site-search');
+let searchContainer;
+function ensureSearchContainer() {
+  if (!searchContainer) {
+    searchContainer = document.createElement('div');
+    searchContainer.className = 'search-results';
+    searchInput.parentNode.insertBefore(searchContainer, searchInput.nextSibling);
+  }
+}
+if (searchInput) {
+  searchInput.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    ensureSearchContainer();
+    searchContainer.innerHTML = '';
+    if (!q) return;
+    const items = [];
+    document.querySelectorAll('.project-card').forEach(card => {
+      const title = card.querySelector('.project-title')?.textContent || '';
+      if (title.toLowerCase().includes(q)) items.push({ title, href: '#' + card.id });
+    });
+    // blog posts (if any)
+    document.querySelectorAll('.post-card').forEach(post => {
+      const title = post.querySelector('.post-title')?.textContent || '';
+      if (title.toLowerCase().includes(q)) items.push({ title, href: post.querySelector('a')?.getAttribute('href') || '#' });
+    });
+    items.slice(0,10).forEach(it => {
+      const a = document.createElement('a'); a.href = it.href; a.className = 'search-item'; a.textContent = it.title; searchContainer.appendChild(a);
+    });
+  });
+}
+
+// ---- YOUTUBE SUBSCRIBERS (requires API key + channel id in config.js) ----
+async function fetchYouTubeSubs() {
+  try {
+    const cfg = window.PORTFOLIO_CONFIG || {};
+    if (!cfg.YOUTUBE_API_KEY || !cfg.YOUTUBE_CHANNEL_ID) return;
+    const url = `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${cfg.YOUTUBE_CHANNEL_ID}&key=${cfg.YOUTUBE_API_KEY}`;
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const data = await res.json();
+    const count = data.items?.[0]?.statistics?.subscriberCount;
+    if (count) document.getElementById('yt-count').textContent = Number(count).toLocaleString();
+  } catch (err) {
+    console.warn('YouTube API error', err);
+  }
+}
+fetchYouTubeSubs();
+

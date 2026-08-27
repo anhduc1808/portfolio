@@ -47,6 +47,14 @@
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
+      <div class="nav-controls">
+        <input id="site-search" class="site-search" type="search" placeholder="Tìm kiếm..." data-i18n-placeholder="search_placeholder" aria-label="Search site" />
+        <select id="lang-select" aria-label="Chọn ngôn ngữ">
+          <option value="vi">TI</option>
+          <option value="en">EN</option>
+        </select>
+          <button id="theme-toggle" class="btn-theme" aria-label="Toggle theme">🌙</button>
+      </div>
     </div>
   </nav>
 
@@ -56,30 +64,30 @@
     <div class="hero-content">
       <div class="hero-badge">
         <span class="badge-dot"></span>
-        <span>Sẵn sàng cơ hội mới</span>
+        <span data-i18n="hero_badge">Sẵn sàng cơ hội mới</span>
       </div>
       <h1 class="hero-title">
-        <span class="greeting">Xin chào, tôi là</span>
+        <span class="greeting" data-i18n="greeting">Xin chào, tôi là</span>
         <span class="hero-name">
           <span class="name-line1">Nguyễn Sỹ</span>
           <span class="name-line2 gradient-text">Anh Đức</span>
         </span>
       </h1>
       <div class="hero-role">
-        <span class="role-static">Full-Stack </span>
+        <span class="role-static" data-i18n="role_static">Full-Stack </span>
         <span class="role-dynamic" id="role-dynamic"></span>
         <span class="role-cursor">|</span>
       </div>
       <p class="hero-desc">
-        Sinh viên CNTT năm cuối tại <strong>HUST</strong> – đam mê xây dựng ứng dụng web hiện đại,
-        hệ thống backend ổn định và trải nghiệm người dùng tốt nhất.
+        <span data-i18n="hero_desc">Sinh viên CNTT năm cuối tại <strong>HUST</strong> – đam mê xây dựng ứng dụng web hiện đại, hệ thống backend ổn định và trải nghiệm người dùng tốt nhất.</span>
       </p>
       <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary" id="hero-cta-projects">
+        <a href="#projects" class="btn btn-primary" id="hero-cta-projects" data-i18n="projects">
           Xem Dự Án
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a href="#contact" class="btn btn-secondary" id="hero-cta-contact">Liên Hệ</a>
+        <a href="#contact" class="btn btn-secondary" id="hero-cta-contact" data-i18n="contact">Liên Hệ</a>
+        <a href="cv/CV.html" class="btn btn-outline" id="download-cv" target="_blank" rel="noopener" data-i18n="downloadCV">Download CV</a>
       </div>
       <div class="hero-social">
         <a href="https://github.com/anhduc1808" target="_blank" rel="noopener" class="social-icon" id="social-github" aria-label="GitHub">
@@ -90,20 +98,22 @@
         </a>
       </div>
     </div>
-    <div class="hero-scroll-indicator">
+      <div class="hero-scroll-indicator">
       <div class="scroll-mouse">
         <div class="scroll-wheel"></div>
       </div>
-      <span>Cuộn xuống</span>
+      <span data-i18n="scroll_down">Cuộn xuống</span>
     </div>
   </section>
+
+  <!-- Login removed -->
 
   <!-- ========== ABOUT ========== -->
   <section class="section about-section" id="about">
     <div class="container">
       <div class="section-header">
         <p class="section-label">01. Về Tôi</p>
-        <h2 class="section-title">Giới Thiệu</h2>
+        <h2 class="section-title" data-i18n="section_about_title">Giới Thiệu</h2>
       </div>
       <div class="about-grid">
         <div class="about-avatar-wrap">
@@ -115,36 +125,26 @@
           <div class="about-stats">
             <div class="stat-card">
               <span class="stat-number">3+</span>
-              <span class="stat-label">Dự Án Lớn</span>
+              <span class="stat-label" data-i18n="stat_projects">Dự Án Lớn</span>
             </div>
             <div class="stat-card">
               <span class="stat-number">N3</span>
-              <span class="stat-label">Tiếng Nhật</span>
+              <span class="stat-label" data-i18n="stat_japanese">Tiếng Nhật</span>
             </div>
             <div class="stat-card">
               <span class="stat-number">4</span>
-              <span class="stat-label">Năm Học</span>
+              <span class="stat-label" data-i18n="stat_years">Năm Học</span>
             </div>
           </div>
         </div>
         <div class="about-content">
-          <p class="about-text">
-            Tôi là <strong class="highlight">Nguyễn Sỹ Anh Đức</strong>, sinh viên CNTT năm cuối tại
-            <strong class="highlight">Đại học Bách khoa Hà Nội (HUST)</strong> – chương trình Việt–Nhật.
-          </p>
-          <p class="about-text">
-            Với kinh nghiệm thực tế trong <strong class="highlight">phát triển web đa nền tảng</strong>,
-            thiết kế hệ thống cơ sở dữ liệu và triển khai containerization bằng Docker.
-            Tôi có khả năng xây dựng sản phẩm từ concept đến deployment hoàn chỉnh.
-          </p>
-          <p class="about-text">
-            Đam mê tạo ra phần mềm <strong class="highlight">tối ưu trải nghiệm người dùng</strong> 
-            và hệ thống backend ổn định, có khả năng mở rộng cao.
-          </p>
+          <p class="about-text" data-i18n="about_p1" data-i18n-html></p>
+          <p class="about-text" data-i18n="about_p2" data-i18n-html></p>
+          <p class="about-text" data-i18n="about_p3" data-i18n-html></p>
           <div class="about-info-grid">
             <div class="info-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Hà Nội, Việt Nam</span>
+              <span data-i18n="location_text">Hà Nội, Việt Nam</span>
             </div>
             <div class="info-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -159,7 +159,7 @@
               <span>Tiếng Anh & Tiếng Nhật (N3)</span>
             </div>
           </div>
-          <a href="#contact" class="btn btn-primary about-btn" id="about-contact-btn">Liên Hệ Ngay</a>
+          <a href="#contact" class="btn btn-primary about-btn" id="about-contact-btn" data-i18n="about_contact_now">Liên Hệ Ngay</a>
         </div>
       </div>
     </div>
@@ -312,8 +312,8 @@
   <section class="section projects-section" id="projects">
     <div class="container">
       <div class="section-header">
-        <p class="section-label">03. Công Việc</p>
-        <h2 class="section-title">Dự Án Nổi Bật</h2>
+        <p class="section-label" data-i18n="label_projects">03. Công Việc</p>
+        <h2 class="section-title" data-i18n="section_projects_title">Dự Án Nổi Bật</h2>
       </div>
       <div class="projects-grid">
 
@@ -324,7 +324,7 @@
               <div class="project-folder">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
               </div>
-              <div class="project-badge">Đồ Án Tốt Nghiệp</div>
+              <div class="project-badge" data-i18n="badge_graduation">Đồ Án Tốt Nghiệp</div>
               <div class="project-links">
                 <a href="https://github.com/anhduc1808" target="_blank" rel="noopener" class="project-link" aria-label="GitHub">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
@@ -350,13 +350,11 @@
               </div>
             </div>
             <h3 class="project-title">Family TodoApp</h3>
-            <p class="project-desc">
-              Hệ thống quản lý công việc gia đình đa nền tảng — phân công, theo dõi và nhắc nhở công việc hiệu quả cho tất cả thành viên.
-            </p>
+            <p class="project-desc" data-i18n-html data-i18n="project_family_desc"></p>
             <ul class="project-points">
-              <li>Thiết kế kiến trúc CSDL & API phân công công việc</li>
-              <li>Giao diện tối ưu cho cả mobile & desktop</li>
-              <li>Đóng gói & triển khai với Docker</li>
+              <li data-i18n="project_family_point1">Thiết kế kiến trúc CSDL & API phân công công việc</li>
+              <li data-i18n="project_family_point2">Giao diện tối ưu cho cả mobile & desktop</li>
+              <li data-i18n="project_family_point3">Đóng gói & triển khai với Docker</li>
             </ul>
             <div class="project-tags">
               <span class="tag">React / Next.js</span>
@@ -375,7 +373,7 @@
               <div class="project-folder">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
               </div>
-              <div class="project-badge internship">Thực Tập</div>
+              <div class="project-badge internship" data-i18n="badge_internship">Thực Tập</div>
               <div class="project-links">
                 <a href="https://github.com/anhduc1808" target="_blank" rel="noopener" class="project-link" aria-label="GitHub">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
@@ -401,12 +399,10 @@
               </div>
             </div>
             <h3 class="project-title">School-Connect-M</h3>
-            <p class="project-desc">
-              Nền tảng kết nối nhà trường, giáo viên và phụ huynh — quản lý thông tin và tương tác hiệu quả.
-            </p>
+            <p class="project-desc" data-i18n-html data-i18n="project_school_desc"></p>
             <ul class="project-points">
-              <li>Module quản lý người dùng đa vai trò</li>
-              <li>Tối ưu truy vấn và hiệu năng web</li>
+              <li data-i18n="project_school_point1">Module quản lý người dùng đa vai trò</li>
+              <li data-i18n="project_school_point2">Tối ưu truy vấn và hiệu năng web</li>
             </ul>
             <div class="project-tags">
               <span class="tag">PHP</span>
@@ -424,7 +420,7 @@
               <div class="project-folder">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
               </div>
-              <div class="project-badge internship">Thực Tập</div>
+              <div class="project-badge internship" data-i18n="badge_internship">Thực Tập</div>
               <div class="project-links">
                 <a href="https://github.com/anhduc1808" target="_blank" rel="noopener" class="project-link" aria-label="GitHub">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
@@ -453,12 +449,10 @@
               </div>
             </div>
             <h3 class="project-title">Smart Parking Car</h3>
-            <p class="project-desc">
-              Hệ thống quản lý bãi đỗ xe thông minh — kiểm soát xe ra vào và theo dõi trạng thái theo thời gian thực.
-            </p>
+            <p class="project-desc" data-i18n-html data-i18n="project_parking_desc"></p>
             <ul class="project-points">
-              <li>Tích hợp luồng xử lý dữ liệu cảm biến</li>
-              <li>Quản lý trạng thái vị trí đỗ xe real-time</li>
+              <li data-i18n="project_parking_point1">Tích hợp luồng xử lý dữ liệu cảm biến</li>
+              <li data-i18n="project_parking_point2">Quản lý trạng thái vị trí đỗ xe real-time</li>
             </ul>
             <div class="project-tags">
               <span class="tag">C/C++</span>
@@ -476,8 +470,8 @@
   <section class="section education-section" id="education">
     <div class="container">
       <div class="section-header">
-        <p class="section-label">04. Hành Trình</p>
-        <h2 class="section-title">Học Vấn</h2>
+        <p class="section-label" data-i18n="label_education">04. Hành Trình</p>
+        <h2 class="section-title" data-i18n="section_education_title">Học Vấn</h2>
       </div>
       <div class="timeline">
         <div class="timeline-item">
@@ -487,7 +481,7 @@
               <div class="timeline-school">
                 <div class="school-icon">🎓</div>
                 <div>
-                  <h3>Đại học Bách khoa Hà Nội</h3>
+                  <h3 data-i18n="edu_institution">Đại học Bách khoa Hà Nội</h3>
                   <p class="school-name-en">Hanoi University of Science and Technology (HUST)</p>
                 </div>
               </div>
@@ -499,16 +493,16 @@
               <div class="lang-badges">
                 <div class="lang-badge">
                   <span class="lang-flag">🇬🇧</span>
-                  <div>
-                    <span class="lang-name">Tiếng Anh</span>
-                    <span class="lang-level">Giao tiếp & tài liệu kỹ thuật</span>
-                  </div>
+                      <div>
+                        <span class="lang-name" data-i18n="lang_english">Tiếng Anh</span>
+                        <span class="lang-level" data-i18n="lang_english_level">Giao tiếp & tài liệu kỹ thuật</span>
+                      </div>
                 </div>
                 <div class="lang-badge">
                   <span class="lang-flag">🇯🇵</span>
                   <div>
-                    <span class="lang-name">Tiếng Nhật</span>
-                    <span class="lang-level">JLPT N3</span>
+                        <span class="lang-name" data-i18n="lang_japanese">Tiếng Nhật</span>
+                        <span class="lang-level" data-i18n="lang_japanese_level">JLPT N3</span>
                   </div>
                 </div>
               </div>
@@ -523,22 +517,19 @@
   <section class="section contact-section" id="contact">
     <div class="container">
       <div class="section-header">
-        <p class="section-label">05. Liên Hệ</p>
-        <h2 class="section-title">Kết Nối Cùng Tôi</h2>
+        <p class="section-label" data-i18n="label_contact">05. Liên Hệ</p>
+        <h2 class="section-title" data-i18n="section_contact_title">Kết Nối Cùng Tôi</h2>
       </div>
       <div class="contact-wrapper">
         <div class="contact-left">
-          <p class="contact-desc">
-            Tôi hiện đang tìm kiếm cơ hội mới sau tốt nghiệp.
-            Nếu bạn có cơ hội phù hợp hoặc muốn hợp tác, hãy liên hệ với tôi!
-          </p>
+          <p class="contact-desc" data-i18n="contact_desc">Tôi hiện đang tìm kiếm cơ hội mới sau tốt nghiệp. Nếu bạn có cơ hội phù hợp hoặc muốn hợp tác, hãy liên hệ với tôi!</p>
           <div class="contact-cards">
             <a href="mailto:anhducnguyensy06@gmail.com" class="contact-card" id="contact-email">
               <div class="contact-card-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div>
-                <p class="cc-label">Email</p>
+                <p class="cc-label" data-i18n="contact_label_email">Email</p>
                 <p class="cc-value">anhducnguyensy06@gmail.com</p>
               </div>
             </a>
@@ -547,7 +538,7 @@
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
               </div>
               <div>
-                <p class="cc-label">GitHub</p>
+                <p class="cc-label" data-i18n="contact_label_github">GitHub</p>
                 <p class="cc-value">github.com/anhduc1808</p>
               </div>
             </a>
@@ -556,7 +547,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </div>
               <div>
-                <p class="cc-label">Điện thoại</p>
+                <p class="cc-label" data-i18n="contact_label_phone">Điện thoại</p>
                 <p class="cc-value">0393 509 045</p>
               </div>
             </a>
@@ -565,35 +556,35 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
               <div>
-                <p class="cc-label">Địa chỉ</p>
+                <p class="cc-label" data-i18n="contact_label_location">Địa chỉ</p>
                 <p class="cc-value">Hà Nội, Việt Nam</p>
               </div>
             </div>
           </div>
         </div>
         <div class="contact-right">
-          <form class="contact-form" id="contact-form" novalidate>
+          <form class="contact-form" id="contact-form" action="https://formspree.io/f/mzebprvl" method="POST" novalidate>
             <div class="form-group">
-              <label for="form-name">Họ tên</label>
-              <input type="text" id="form-name" name="name" placeholder="Nguyễn Văn A" required />
+              <label for="form-name" data-i18n="form_label_name">Họ tên</label>
+              <input type="text" id="form-name" name="name" placeholder="Nguyễn Văn A" data-i18n-placeholder="form_ph_name" required />
             </div>
             <div class="form-group">
-              <label for="form-email">Email</label>
-              <input type="email" id="form-email" name="email" placeholder="example@gmail.com" required />
+              <label for="form-email" data-i18n="form_label_email">Email</label>
+              <input type="email" id="form-email" name="email" placeholder="example@gmail.com" data-i18n-placeholder="form_ph_email" required />
             </div>
             <div class="form-group">
-              <label for="form-subject">Chủ đề</label>
-              <input type="text" id="form-subject" name="subject" placeholder="Cơ hội việc làm / Hợp tác" />
+              <label for="form-subject" data-i18n="form_label_subject">Chủ đề</label>
+              <input type="text" id="form-subject" name="subject" placeholder="Cơ hội việc làm / Hợp tác" data-i18n-placeholder="form_ph_subject" />
             </div>
             <div class="form-group">
-              <label for="form-message">Tin nhắn</label>
-              <textarea id="form-message" name="message" rows="4" placeholder="Xin chào Đức, tôi muốn..." required></textarea>
+              <label for="form-message" data-i18n="form_label_message">Tin nhắn</label>
+              <textarea id="form-message" name="message" rows="4" placeholder="Xin chào Đức, tôi muốn..." data-i18n-placeholder="form_ph_message" required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full" id="form-submit">
-              Gửi Tin Nhắn
+              <span data-i18n="form_submit">Gửi Tin Nhắn</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
-            <div class="form-success" id="form-success">
+            <div class="form-success" id="form-success" data-i18n="form_success">
               ✅ Cảm ơn bạn! Tôi sẽ phản hồi sớm nhất có thể.
             </div>
           </form>
@@ -605,14 +596,17 @@
   <!-- ========== FOOTER ========== -->
   <footer class="footer">
     <div class="container">
-      <p class="footer-text">
+      <p class="footer-text" data-i18n="footer_built_by" data-i18n-html>
         Thiết kế & xây dựng bởi
         <span class="gradient-text">Nguyễn Sỹ Anh Đức</span>
       </p>
-      <p class="footer-copy">© 2025 · All rights reserved</p>
+      <p class="footer-copy" data-i18n="footer_copy">© 2026 · All rights reserved</p>
     </div>
   </footer>
 
+  <script src="config.js"></script>
   <script src="main.js"></script>
+  <!-- Live chat placeholder: replace with your widget script (Tawk.to, Chatwoot, Crisp, etc.) -->
+  <!-- <script src="https://embed.tawk.to/XXXX/default"></script> -->
 </body>
 </html>
