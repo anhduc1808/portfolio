@@ -353,7 +353,7 @@ const translations = {
     nav_projects: 'Projects',
     nav_education: 'Education',
     nav_contact: 'Contact',
-      footer_built_by: 'Designed & built by <span class="gradient-text">Nguyễn Sỹ Anh Đức</span>',
+      footer_built_by: 'Designed & built by <span class="gradient-text">Nguyen Sy Anh Duc</span>',
       footer_copy: '© 2026 · All rights reserved',
   }
 };
@@ -377,22 +377,30 @@ translations.vi.hero_badge = 'Sẵn sàng cơ hội mới';
 translations.en.hero_badge = 'Open to new opportunities';
 translations.vi.greeting = 'Xin chào, tôi là';
 translations.en.greeting = 'Hello, I am';
+translations.vi.name_line1 = 'Nguyễn Sỹ';
+translations.en.name_line1 = 'Nguyen Sy';
+translations.vi.name_line2 = 'Anh Đức';
+translations.en.name_line2 = 'Anh Duc';
 translations.vi.role_static = 'Full-Stack';
 translations.en.role_static = 'Full-Stack';
 translations.vi.hero_desc = 'Sinh viên CNTT năm cuối tại HUST – đam mê xây dựng ứng dụng web hiện đại, hệ thống backend ổn định và trải nghiệm người dùng tốt nhất.';
 translations.en.hero_desc = 'Final-year IT student at HUST — passionate about building modern web apps, robust backends, and great user experiences.';
+translations.vi.label_about = '01. Về Tôi';
+translations.en.label_about = '01. About Me';
 translations.vi.section_about_title = 'Giới Thiệu';
 translations.en.section_about_title = 'About';
 translations.vi.contact_desc = 'Tôi hiện đang tìm kiếm cơ hội mới sau tốt nghiệp. Nếu bạn có cơ hội phù hợp hoặc muốn hợp tác, hãy liên hệ với tôi!';
 translations.en.contact_desc = 'I am currently seeking new opportunities after graduation. If you have a suitable opportunity or want to collaborate, please contact me!';
 translations.vi.contact_label_email = 'Email';
-translations.en.contact_label_email = 'Email';
+translations.en.contact_label_email = 'Email';  
 translations.vi.contact_label_github = 'GitHub';
 translations.en.contact_label_github = 'GitHub';
 translations.vi.contact_label_phone = 'Điện thoại';
 translations.en.contact_label_phone = 'Phone';
 translations.vi.contact_label_location = 'Địa chỉ';
 translations.en.contact_label_location = 'Location';
+translations.vi.contact_value_location = 'Hà Nội, Việt Nam';
+translations.en.contact_value_location = 'Hanoi, Vietnam';
 translations.vi.form_label_name = 'Họ tên';
 translations.en.form_label_name = 'Name';
 translations.vi.form_ph_name = 'Nguyễn Văn A';
@@ -420,6 +428,12 @@ translations.vi.about_p2 = 'Với kinh nghiệm thực tế trong <strong class=
 translations.en.about_p2 = 'With hands-on experience in <strong class="highlight">multi-platform web development</strong>, database design and containerized deployment using Docker, I can build products from concept to full deployment.';
 translations.vi.about_p3 = 'Đam mê tạo ra phần mềm <strong class="highlight">tối ưu trải nghiệm người dùng</strong> và hệ thống backend ổn định, có khả năng mở rộng cao.';
 translations.en.about_p3 = 'Passionate about creating software that <strong class="highlight">optimizes user experience</strong> and reliable, scalable backend systems.';
+translations.vi.edu_languages = 'Tiếng Anh & Tiếng Nhật (N3)';
+translations.en.edu_languages = 'English & Japanese (N3)';
+translations.vi.label_skills = '02. Chuyên Môn';
+translations.en.label_skills = '02. Expertise';
+translations.vi.section_skills_title = 'Kỹ Năng';
+translations.en.section_skills_title = 'Skills';
 translations.vi.stat_projects = 'Dự Án Lớn';
 translations.en.stat_projects = 'Major Projects';
 translations.vi.stat_japanese = 'Tiếng Nhật';
@@ -449,8 +463,14 @@ translations.vi.badge_internship = 'Thực Tập';
 translations.en.badge_internship = 'Internship';
 translations.vi.label_education = '04. Hành Trình';
 translations.en.label_education = '04. Journey';
-translations.vi.section_education_title = 'Học Vấn';
-translations.en.section_education_title = 'Education';
+translations.vi.section_education_title1 = 'Học Vấn';
+translations.en.section_education_title1 = 'Education';
+translations.vi.section_education_title2 = 'Cử Nhân Công Nghệ Thông Tin';
+translations.en.section_education_title2 = 'Bachelor of Science in Computer Science';
+translations.vi.edu_period = '2022 - nay';
+translations.en.edu_period = '2022 - Present';
+translations.vi.edu_program = 'Chương trình Việt - Nhật';
+translations.en.edu_program = 'Vietnam - Japan Program';
 translations.vi.label_contact = '05. Liên Hệ';
 translations.en.label_contact = '05. Contact';
 translations.vi.section_contact_title = 'Kết Nối Cùng Tôi';
@@ -464,6 +484,14 @@ translations.vi.project_family_point2 = 'Giao diện tối ưu cho cả mobile &
 translations.en.project_family_point2 = 'Optimized UI for both mobile & desktop';
 translations.vi.project_family_point3 = 'Đóng gói & triển khai với Docker';
 translations.en.project_family_point3 = 'Packaged & deployed with Docker';
+translations.vi.todo_done1 = 'Dọn nhà cuối tuần';
+translations.en.todo_done1 = 'Clean the house this weekend';
+translations.vi.todo_done2 = 'Mua đồ ăn';
+translations.en.todo_done2 = 'Buy groceries';
+translations.vi.todo_empty1 = 'Họp gia đình';
+translations.en.todo_empty1 = 'Family meeting';
+translations.vi.todo_empty2 = 'Học bài con';
+translations.en.todo_empty2 = 'Study with my child';
 
 // Project descriptions (School Connect)
 translations.vi.project_school_desc = 'Nền tảng kết nối nhà trường, giáo viên và phụ huynh — quản lý thông tin và tương tác hiệu quả.';
@@ -472,6 +500,12 @@ translations.vi.project_school_point1 = 'Module quản lý người dùng đa va
 translations.en.project_school_point1 = 'Multi-role user management module';
 translations.vi.project_school_point2 = 'Tối ưu truy vấn và hiệu năng web';
 translations.en.project_school_point2 = 'Query optimization and web performance tuning';
+translations.vi.school_teacher = 'Cập nhật điểm số học sinh';
+translations.en.school_teacher = 'Update student grades';
+translations.vi.school_parent = 'Gửi thông báo cho con';
+translations.en.school_parent = 'Send notifications to child';
+translations.vi.school_msg = 'Tin nhắn từ giáo viên';
+translations.en.school_msg = 'Message from teacher';
 
 // Project descriptions (Smart Parking)
 translations.vi.project_parking_desc = 'Hệ thống quản lý bãi đỗ xe thông minh — kiểm soát xe ra vào và theo dõi trạng thái theo thời gian thực.';
@@ -480,6 +514,10 @@ translations.vi.project_parking_point1 = 'Tích hợp luồng xử lý dữ li�
 translations.en.project_parking_point1 = 'Integrates sensor data processing pipelines';
 translations.vi.project_parking_point2 = 'Quản lý trạng thái vị trí đỗ xe real-time';
 translations.en.project_parking_point2 = 'Manages real-time parking slot status';
+translations.vi.parking_occupied = 'Có xe';
+translations.en.parking_occupied = 'Occupied';
+translations.vi.parking_available = 'Trống';
+translations.en.parking_available = 'Available';
 translations.vi.search_placeholder = 'Tìm kiếm...';
 translations.en.search_placeholder = 'Search...';
 translations.vi.scroll_down = 'Cuộn xuống';

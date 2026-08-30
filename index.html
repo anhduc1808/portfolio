@@ -69,8 +69,8 @@
       <h1 class="hero-title">
         <span class="greeting" data-i18n="greeting">Xin chào, tôi là</span>
         <span class="hero-name">
-          <span class="name-line1">Nguyễn Sỹ</span>
-          <span class="name-line2 gradient-text">Anh Đức</span>
+          <span class="name-line1" data-i18n="name_line1">Nguyễn Sỹ</span>
+          <span class="name-line2 gradient-text" data-i18n="name_line2">Anh Đức</span>
         </span>
       </h1>
       <div class="hero-role">
@@ -112,7 +112,7 @@
   <section class="section about-section" id="about">
     <div class="container">
       <div class="section-header">
-        <p class="section-label">01. Về Tôi</p>
+        <p class="section-label" data-i18n="label_about">01. Về Tôi</p>
         <h2 class="section-title" data-i18n="section_about_title">Giới Thiệu</h2>
       </div>
       <div class="about-grid">
@@ -156,7 +156,7 @@
             </div>
             <div class="info-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              <span>Tiếng Anh & Tiếng Nhật (N3)</span>
+              <span data-i18n="edu_languages">Tiếng Anh & Tiếng Nhật (N3)</span>
             </div>
           </div>
           <a href="#contact" class="btn btn-primary about-btn" id="about-contact-btn" data-i18n="about_contact_now">Liên Hệ Ngay</a>
@@ -169,8 +169,8 @@
   <section class="section skills-section" id="skills">
     <div class="container">
       <div class="section-header">
-        <p class="section-label">02. Chuyên Môn</p>
-        <h2 class="section-title">Kỹ Năng</h2>
+        <p class="section-label" data-i18n="label_skills">02. Chuyên Môn</p>
+        <h2 class="section-title" data-i18n="section_skills_title">Kỹ Năng</h2>
       </div>
       <div class="skills-grid">
 
@@ -338,10 +338,10 @@
                 </div>
                 <div class="mockup-content todo-mockup">
                   <div class="todo-header">Family TodoApp</div>
-                  <div class="todo-item done"><span class="check">✓</span> Dọn nhà cuối tuần</div>
-                  <div class="todo-item done"><span class="check">✓</span> Mua đồ ăn</div>
-                  <div class="todo-item"><span class="check-empty">○</span> Họp gia đình</div>
-                  <div class="todo-item active"><span class="check-empty">○</span> Học bài con</div>
+                  <div class="todo-item done"><span class="check" data-i18n="todo_done1">✓</span> Dọn nhà cuối tuần</div>
+                  <div class="todo-item done"><span class="check" data-i18n="todo_done2">✓</span> Mua đồ ăn</div>
+                  <div class="todo-item"><span class="check-empty" data-i18n="todo_empty1">○</span> Họp gia đình</div>
+                  <div class="todo-item active"><span class="check-empty" data-i18n="todo_empty2">○</span> Học bài con</div>
                   <div class="todo-progress">
                     <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
                     <span>65%</span>
@@ -391,10 +391,10 @@
                     <span>School Connect</span>
                   </div>
                   <div class="school-cards">
-                    <div class="sc-card">👨‍🏫 Giáo viên</div>
-                    <div class="sc-card">👨‍👩‍👦 Phụ huynh</div>
+                    <div class="sc-card" data-i18n="school_teacher">👨‍🏫 Giáo viên</div>
+                    <div class="sc-card" data-i18n="school_parent">👨‍👩‍👦 Phụ huynh</div>
                   </div>
-                  <div class="school-msg">📢 Thông báo mới</div>
+                  <div class="school-msg" data-i18n="school_msg">📢 Thông báo mới</div>
                 </div>
               </div>
             </div>
@@ -442,8 +442,8 @@
                     <div class="parking-slot empty">P</div>
                   </div>
                   <div class="parking-status">
-                    <span class="status-dot occupied-dot"></span>Có xe
-                    <span class="status-dot empty-dot"></span>Trống
+                    <span class="status-dot occupied-dot"></span><span data-i18n="parking_occupied">Có xe</span>
+                    <span class="status-dot empty-dot"></span><span data-i18n="parking_available">Trống</span>
                   </div>
                 </div>
               </div>
@@ -471,7 +471,7 @@
     <div class="container">
       <div class="section-header">
         <p class="section-label" data-i18n="label_education">04. Hành Trình</p>
-        <h2 class="section-title" data-i18n="section_education_title">Học Vấn</h2>
+        <h2 class="section-title" data-i18n="section_education_title1">Học Vấn</h2>
       </div>
       <div class="timeline">
         <div class="timeline-item">
@@ -485,11 +485,11 @@
                   <p class="school-name-en">Hanoi University of Science and Technology (HUST)</p>
                 </div>
               </div>
-              <span class="timeline-year">2022 – Nay</span>
+              <span class="timeline-year" data-i18n="edu_period">2022 – Nay</span>
             </div>
             <div class="timeline-body">
-              <div class="degree-badge">Cử nhân Công nghệ Thông tin</div>
-              <p class="program-name">Chương trình Việt – Nhật (Vietnam – Japan Program)</p>
+              <div class="degree-badge" data-i18n="section_education_title2">Cử nhân Công nghệ Thông tin</div>
+              <p class="program-name" data-i18n="edu_program">Chương trình Việt – Nhật (Vietnam – Japan Program)</p>
               <div class="lang-badges">
                 <div class="lang-badge">
                   <span class="lang-flag">🇬🇧</span>
@@ -557,7 +557,7 @@
               </div>
               <div>
                 <p class="cc-label" data-i18n="contact_label_location">Địa chỉ</p>
-                <p class="cc-value">Hà Nội, Việt Nam</p>
+                <p class="cc-value" data-i18n="contact_value_location">Hà Nội, Việt Nam</p>
               </div>
             </div>
           </div>
@@ -598,7 +598,7 @@
     <div class="container">
       <p class="footer-text" data-i18n="footer_built_by" data-i18n-html>
         Thiết kế & xây dựng bởi
-        <span class="gradient-text">Nguyễn Sỹ Anh Đức</span>
+        <span class="gradient-text" data-i18n="footer_built_by_name">Nguyễn Sỹ Anh Đức</span>
       </p>
       <p class="footer-copy" data-i18n="footer_copy">© 2026 · All rights reserved</p>
     </div>
