@@ -423,7 +423,7 @@ translations.vi.form_success = '✅ Cảm ơn bạn! Tôi sẽ phản hồi sớ
 translations.en.form_success = '✅ Thanks — I will get back to you soon.';
 // About paragraphs (allow HTML)
 translations.vi.about_p1 = 'Tôi là <strong class="highlight">Nguyễn Sỹ Anh Đức</strong>, sinh viên CNTT năm cuối tại <strong class="highlight">Đại học Bách khoa Hà Nội (HUST)</strong> – chương trình Việt–Nhật.';
-translations.en.about_p1 = 'I am <strong class="highlight">Nguyễn Sỹ Anh Đức</strong>, a final-year IT student at <strong class="highlight">Hanoi University of Science and Technology (HUST)</strong> — Vietnam–Japan program.';
+translations.en.about_p1 = 'I am <strong class="highlight">Nguyen Sy Anh Duc</strong>, a final-year IT student at <strong class="highlight">Hanoi University of Science and Technology (HUST)</strong> — Vietnam–Japan program.';
 translations.vi.about_p2 = 'Với kinh nghiệm thực tế trong <strong class="highlight">phát triển web đa nền tảng</strong>, thiết kế hệ thống cơ sở dữ liệu và triển khai containerization bằng Docker. Tôi có khả năng xây dựng sản phẩm từ concept đến deployment hoàn chỉnh.';
 translations.en.about_p2 = 'With hands-on experience in <strong class="highlight">multi-platform web development</strong>, database design and containerized deployment using Docker, I can build products from concept to full deployment.';
 translations.vi.about_p3 = 'Đam mê tạo ra phần mềm <strong class="highlight">tối ưu trải nghiệm người dùng</strong> và hệ thống backend ổn định, có khả năng mở rộng cao.';
